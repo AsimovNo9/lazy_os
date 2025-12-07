@@ -7,22 +7,30 @@
 
 use core::panic::PanicInfo;
 use lazy_os::println;
-
+// use x86_64::instructions;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
     println!("Hello World{}", "!");
 
+    lazy_os::init();
+
+    // trigger a page fault
+    unsafe {
+        *(0xdeadbeef as *mut u8) = 42;
+    };
+
     #[cfg(test)]
     test_main();
 
-    loop{}  
+    loop {}
 }
 
 #[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
-    println!("{}", info);   
+    println!("{}", info);
+
     loop {}
 }
 
