@@ -15,15 +15,10 @@ pub extern "C" fn _start() -> ! {
 
     lazy_os::init();
 
-    // trigger a page fault
-    unsafe {
-        *(0xdeadbeef as *mut u8) = 42;
-    };
-
     #[cfg(test)]
     test_main();
 
-    loop {}
+    lazy_os::hlt_loop();
 }
 
 #[cfg(not(test))]
@@ -31,7 +26,7 @@ pub extern "C" fn _start() -> ! {
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
 
-    loop {}
+    lazy_os::hlt_loop();
 }
 
 #[cfg(test)]

@@ -5,10 +5,9 @@
 #![feature(abi_x86_interrupt)]
 
 use core::panic::PanicInfo;
-use lazy_os::{serial_print, exit_qemu, QemuExitCode, serial_println};
+use lazy_os::{QemuExitCode, exit_qemu, serial_print, serial_println};
 use lazy_static::lazy_static;
 use x86_64::structures::idt::{InterruptDescriptorTable, InterruptStackFrame};
-
 
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
@@ -37,7 +36,6 @@ lazy_static! {
 pub fn init_test_idt() {
     TEST_IDT.load();
 }
-
 
 extern "x86-interrupt" fn test_double_fault_handler(
     _stack_frame: InterruptStackFrame,
